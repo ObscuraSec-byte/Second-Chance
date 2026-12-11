@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Chance – Give everything a second life</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7ef;--card:#fff;--ink:#1f2d24;--mut:#5d6b60;--g:#2f5d3a;--on:#fff;--s2:#e6ecdd;--cr:#f3ecd9;--ac:#b8692b;--ln:#e3dfd0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111a14;--card:#1a251e;--ink:#eef0e6;--mut:#a3b1a5;--g:#79b886;--on:#0f1a13;--s2:#243329;--cr:#1f2b23;--ac:#e0954f;--ln:#2c3a30;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111a14;--card:#1a251e;--ink:#eef0e6;--mut:#a3b1a5;--g:#79b886;--on:#0f1a13;--s2:#243329;--cr:#1f2b23;--ac:#e0954f;--ln:#2c3a30;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,6vw,4rem)}h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}h3{font-size:1.15rem}
+a{color:inherit}p{margin:0 0 .8em}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}.sec{padding:56px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px;max-width:1120px;margin:0 auto}
+.logo{font:700 1.3rem Fraunces,Georgia,serif;text-decoration:none;color:var(--g);display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{padding:7px 13px;border-radius:99px;text-decoration:none;color:var(--mut);font-weight:500;white-space:nowrap;transition:.2s}
+nav a:hover{background:var(--s2);color:var(--ink)}nav a.on{background:var(--g);color:var(--on)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--g);color:var(--on);padding:11px 20px;border-radius:12px;font:600 .95rem Inter,sans-serif;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(47,93,58,.25)}
+.btn.o{background:transparent;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.ib{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font:500 .85rem Inter,sans-serif;transition:.2s}
+.ib:hover{border-color:var(--g)}.ib[aria-pressed=true]{background:var(--s2);color:var(--g);border-color:var(--g)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0}
+.hero p{font-size:1.1rem;color:var(--mut);max-width:48ch}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pairs{display:grid;gap:12px}.pair{display:flex;align-items:center;justify-content:space-around;background:var(--cr);border-radius:20px;padding:16px;font-size:2.6rem}
+.pair small{display:block;font:500 .75rem Inter;color:var(--mut)}.pair div{text-align:center}.pair b{color:var(--ac);font-size:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(31,45,36,.08);display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(31,45,36,.14)}
+.th{aspect-ratio:4/3;overflow:hidden}.th img{width:100%;height:100%;object-fit:cover}
+.tile{width:100%;height:100%;display:grid;place-items:center;font-size:4rem;background:color-mix(in srgb,hsl(var(--h) 40% 55%) 28%,var(--card))}
+.cb{padding:16px;display:flex;flex-direction:column;gap:2px;flex:1}.cb p{color:var(--mut);font-size:.92rem}.cb .row{margin-top:auto}
+.tag{align-self:flex-start;background:var(--s2);color:var(--g);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px}
+.meta{font-size:.82rem!important}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:11px 14px;width:100%}
+.bar input{flex:1 1 240px;width:auto}
+.chip{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;font:500 .85rem Inter}
+.chip.on,.chip:hover{background:var(--g);color:var(--on);border-color:var(--g)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--cr);border-radius:20px;padding:24px}.step span{font-size:2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;text-align:center}
+.stat{background:var(--g);color:var(--on);border-radius:20px;padding:24px 12px}.stat b{display:block;font:700 2.2rem Fraunces,Georgia,serif}
+.band{background:var(--s2)}.note{font-size:.82rem;color:var(--mut)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.split{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.list{max-height:70vh;overflow:auto;background:var(--card);border-radius:16px;padding:10px;border:1px solid var(--ln)}
+.list h4{margin:10px 6px 4px;font-size:.8rem;color:var(--mut)}
+.list button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem}
+.list button:hover,.list button.on{background:var(--s2);color:var(--g)}
+.dd{padding:24px}.dd .th{border-radius:16px;margin-bottom:16px;aspect-ratio:16/9}
+.ba{display:flex;align-items:center;justify-content:space-around;background:var(--cr);border-radius:16px;padding:16px;font-size:3rem;margin:16px 0;text-align:center}
+.ba small{display:block;font:500 .78rem Inter;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form{display:grid;gap:16px;max-width:720px}label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+.err{color:#b3261e;font-size:.82rem;font-weight:400;min-height:0}
+@media(prefers-color-scheme:dark){.err{color:#ff9b8f}}
+.ok{background:var(--s2);border-left:5px solid var(--g);border-radius:12px;padding:16px;margin-bottom:20px}
+dialog{border:0;border-radius:22px;max-width:760px;width:calc(100% - 24px);max-height:88vh;padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,14,.55)}
+footer{background:var(--g);color:var(--on);padding:40px 0;margin-top:40px}footer a{margin-right:16px;opacity:.9}
+@media(max-width:800px){.hero,.split,.two{grid-template-columns:1fr}.sec{padding:40px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pbar{height:10px;background:var(--s2);border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.chk{padding-left:1.2em}.chk li{margin-bottom:8px}.chk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.chk input{width:auto;margin-top:5px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g);color:var(--on);padding:10px 18px;border-radius:99px;z-index:100;font-weight:600;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.act{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.two2 .th{position:relative;aspect-ratio:1}
+.lb{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;padding:2px 9px;border-radius:99px;font-size:.72rem}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.pod>div{background:var(--card);border-radius:20px;padding:16px;text-align:center;box-shadow:0 6px 24px rgba(31,45,36,.08)}.pod h3{margin:6px 0 2px;font-size:1rem}
+.av{width:44px;height:44px;border-radius:50%;background:var(--s2);display:inline-grid;place-items:center;font-size:1.4rem;vertical-align:middle}
+.me{background:var(--s2);border-radius:12px;padding-left:10px;padding-right:10px}
+@media(max-width:560px){.pod{grid-template-columns:1fr}}
+
+.stp{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:16px 0}.stp.dn{border-color:var(--g)}
+.zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}.zoom img,.zoom svg{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.zm img,.zm svg{width:100%;max-height:70vh;object-fit:contain;display:block}
+.tip{background:var(--cr);padding:8px 12px;border-radius:10px;font-size:.9rem}.chkl{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}.chkl input{width:auto}
+fieldset.sf{border:1px solid var(--ln);border-radius:14px;padding:14px;margin:0 0 14px}.thm{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.badge{padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--s2);color:var(--g)}nav a.cta{box-shadow:inset 0 0 0 2px var(--ac)}
+</style></head><body>
+<header><div class="hb"><a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-9 5-14 15-14 0 9-5 14-15 14zM5 19c3-4 6-7 10-9"/></svg>Second Chance</a>
+<nav><a href="#home">Home</a><a href="#explore">Explore DIY Ideas</a><a href="#lib">Community DIYs</a><a href="#scanner">AI Waste Scanner</a><a href="#ba">Before &amp; After</a><a href="#gallery">Community</a><a href="#market">Marketplace</a><a href="#leaders">Leaderboard</a><a href="#collection">My Collection</a><a href="#dashboard" id="dl">My Dashboard</a><a href="#idea" class="cta">Share Your Idea</a><a href="#upload">Show a Project</a><a href="#login" id="acct">Log in</a></nav></div></header>
+<main id="app" class="w"></main>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ===== SUPABASE SETTINGS =====
+const SB_URL='https://grjlicwldrybgytczyvi.supabase.co',SB_KEY='sb_publishable_ZpmI8o7OcRmMKras_czzKg_r6KoHg5Z';
+const $=s=>document.querySelector(s),dlg=$('#dlg');
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Plastic','Paper and Cardboard','Clothing and Fabric','Glass','Wood','Electronic Waste','Household Items'],EM=['♻️','📦','👕','🫙','🪵','🔌','🏠'];
+const mk=r=>({id:r[0],t:r[1],c:CATS[r[2]],d:r[3],tm:r[4],s:r[5],b:r[6],a:r[7],m:r[8].split('|'),st:r[9].split('|'),au:r[10],lk:r[11]});
+const P=[
+['p1','Self-Watering Bottle Planter',0,'Easy','30 min','Turn a plastic bottle into a planter that waters itself.','🍾','🌱','1 plastic bottle (2 L)|Cotton string|Potting soil|Seeds or a cutting','Cut the bottle in half and flip the top into the base like a funnel.|Thread the string through the cap and leave a tail on both sides.|Fill the water reservoir below, add soil above, then plant.|Water the base only; the string draws it up.','',0],
+['p2','Cardboard Desk Organizer',1,'Easy','45 min','Sort pens and notes with boxes you were about to recycle.','📦','🗂️','Cereal boxes|Scissors|Glue|Scrap wrapping paper','Cut boxes to the same height and trim the tops diagonally.|Glue them together in a staggered row.|Cover with wrapping paper and let it dry.','',0],
+['p3','Denim Tote Bag',2,'Medium','2 hrs','Old jeans become a sturdy shopping bag with built-in pockets.','👖','👜','Old jeans|Needle and thread or sewing machine|Scissors|Belt loops for handles','Cut the legs off and sew the bottom edge shut.|Turn the bag inside out and stitch the sides.|Attach the waistband or strips as handles.|Reinforce the handle seams twice.','',0],
+['p4','Jar Lantern Lights',3,'Easy','40 min','Glass jars glow as warm garden or table lanterns.','🫙','🏮','Clean glass jars|Wire|Tea lights (LED is safest)|Paint pens','Wash jars and remove labels.|Decorate the glass with paint pens.|Wrap wire round the neck to make a handle.|Place an LED tea light inside.','',0],
+['p5','Pallet Garden Bench',4,'Hard','5 hrs','A weathered pallet becomes a seat for the garden.','🪵','🪑','Two pallets|Sandpaper|Screws|Outdoor wood sealant','Choose heat-treated pallets and sand every surface.|Cut one pallet into a seat and a backrest.|Screw the pieces together with a slight backward tilt.|Seal the wood and let it cure for a day.','',0],
+['p6','Circuit Board Coasters',5,'Medium','1 hr','Dead electronics become striking desk coasters. Wear gloves and use fully stripped boards.','🔌','🪙','Old circuit boards|Gloves and goggles|Clear resin or sealant|Cork backing','Remove all large parts and sharp pins.|Trim the board into squares with a hacksaw.|Coat with clear resin to seal the surface.|Glue cork to the underside.','',0],
+['p7','Teacup Candle',6,'Easy','1 hr','Chipped teacups get a new life as scented candles.','☕','🕯️','Old teacups|Soy wax flakes|Wicks|Essential oil','Melt wax in a heatproof jug over hot water.|Fix the wick in the center of the cup.|Pour the wax and add a few drops of oil.|Cure for 24 hours before lighting.','',0],
+['p8','Tin Can Herb Garden',6,'Easy','45 min','Tidy rows of herbs from empty food cans.','🥫','🌿','Clean tin cans|Hammer and nail|Paint|Soil and herb seedlings','Wash cans and sand any sharp rims.|Punch drainage holes in the bottom.|Paint the outside.|Plant herbs and line them up on a sunny sill.','',0],
+['p9','T-shirt Yarn Rug',2,'Medium','3 hrs','Cut old tees into strips and braid them into a soft rug.','👚','🧶','6 to 10 old t-shirts|Scissors|Needle and thread','Cut shirts into 3 cm loops and link them into long strands.|Braid three strands together.|Coil the braid and stitch it flat.','',0],
+['p10','Milk Jug Bird Feeder',0,'Easy','25 min','A rinsed jug feeds the birds in your yard.','🥛','🐦','Plastic milk jug|Craft knife (adult only)|Wooden spoon|String','Cut a large opening in one side.|Poke the spoon through below it as a perch.|Hang with string, fill with seed.','',0],
+['p11','Newspaper Seed Pots',1,'Easy','20 min','Biodegradable pots you plant straight into the soil.','📰','🌼','Newspaper|A small jar|Soil|Seeds','Wrap a newspaper strip around the jar.|Fold the bottom flap in and press flat.|Fill with soil, sow seeds, then plant the whole pot.','',0]].map(mk);
+const C=[
+['c1','Crate Plant Rack',4,'Medium','3 hrs','Wine crates stacked into a sunny plant stand.','🪵','🌿','Wooden crates|Screws|Sandpaper','Sand the crates.|Stack in a staircase shape.|Screw them together.','Maya R.',14],
+['c2','Patchwork Cushion',2,'Easy','2 hrs','Fabric scraps sewn into a cheerful cushion cover.','🧵','🛋️','Fabric scraps|Thread|Old cushion','Cut scraps into squares.|Sew them into a panel.|Stitch around the cushion.','Daniel K.',9],
+['c3','Bottle Wind Chimes',3,'Medium','1.5 hrs','Cut-glass bottle rings tinkle in the breeze.','🍷','🎐','Glass bottles|Bottle cutter|Fishing line','Score and cut the bottle bottoms (gloves on).|Sand every edge smooth.|Hang from a branch with line.','Aisha M.',21],
+['c4','Magazine Holder from Cereal Box',1,'Easy','30 min','A neat holder from a box and some scrap paper.','🥣','📚','Cereal box|Scissors|Paper to cover','Cut the box diagonally.|Cover with paper.|Stand it on a shelf.','Leo T.',6]].map(mk);
+let user=ls.get('sc_user',[]),fav=ls.get('sc_fav',[]),lk=ls.get('sc_lk',[]),cur=null,sel='p1',okMsg=null,img=null;
+const FS={e:{q:'',c:'All',s:0},g:{q:'',c:'All',s:0}};
+const all=()=>[...P,...user,...C,...ideas.filter(i=>i.status==='approved')],gal=()=>[...user,...C],find=id=>all().find(p=>p.id===id)||ideas.find(p=>p.id===id);
+const likes=p=>(p.lk||0)+(lk.includes(p.id)?1:0);
+const tile=p=>p.img?`<img src="${p.img}" alt="${esc(p.t)}">`:`<div class="tile" style="--h:${CATS.indexOf(p.c)*47+90}">${p.a||EM[CATS.indexOf(p.c)]}</div>`;
+const acts=p=>(p.au?`<button class="ib" data-a="like" data-id="${p.id}" aria-pressed="${lk.includes(p.id)}">♥ ${likes(p)}</button>`:'')+`<button class="ib" data-a="fav" data-id="${p.id}" aria-pressed="${fav.includes(p.id)}">${fav.includes(p.id)?'🔖 Saved':'🔖 Save'}</button>`;
+const card=p=>`<article class="card"><div class="th">${tile(p)}</div><div class="cb"><span class="tag">${esc(p.c)}</span><h3>${esc(p.t)}</h3><p class="meta">${p.d}, ${esc(p.tm)}${p.bd!=null?`, ₹${p.bd}`:''}, ${p.st.length} steps${avg(p)?`, ${avg(p).toFixed(1)}★`:''}${p.au?`, by ${esc(p.au)}`:''}</p><p>${esc(p.s)}</p><div class="row"><button class="btn" data-a="open" data-id="${p.id}">View Details</button>${acts(p)}</div></div></article>`;
+const detail=p=>`<div class="dd"><div class="row" style="justify-content:space-between"><span class="tag">${esc(p.c)}</span><button class="ib" data-a="close" style="${dlg.open?'':'display:none'}">Close</button></div><h2>${esc(p.t)}</h2><div class="row" style="margin-bottom:12px"><span class="tag">${p.d}</span><span class="tag">${esc(p.tm)}</span>${p.bd!=null?`<span class="tag">₹${p.bd}</span>`:''}<span class="tag">${p.st.length} steps</span>${p.au?`<button class="chip" data-a="prof" data-n="${esc(p.au)}">By ${esc(p.au)} ↗</button>`:''}</div><div class="th">${tile(p)}</div><p>${esc(p.s)}</p>${p.b&&!p.img?`<div class="ba"><div><small>Before</small>${p.b}</div><b>→</b><div><small>After</small>${p.a}</div></div>`:''}<div class="two"><div><h3>Materials</h3><ul>${p.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Tools</h3><ul>${(p.tl||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Basic household tools</li>'}</ul></div></div>${p.orig?`<p><b>Original object:</b> ${esc(p.orig)} → <b>${esc(p.becomes||'')}</b></p>`:''}${stepsH(p)}${p.sf?`<p class="ok">⚠️ Safety: ${esc(p.sf)}</p>`:''}<div class="row" style="margin-top:12px">${acts(p)}</div>${p.au?social(p):''}</div>`;
+const filt=(l,f)=>l.filter(p=>(f.c==='All'||p.c===f.c)&&(!f.x||XF[f.x](p))&&(p.t+p.s+p.c+p.m.join(' ')).toLowerCase().includes(f.q.toLowerCase().trim()));
+const gridH=k=>{const r=LIST(k);return r.length?r.map(k==='b'?bcard:card).join(''):'<p class="empty">No projects match yet. Try a different word or category, or share your own idea.</p>'};
+const bar=k=>`<div class="bar"><input type="search" data-k="${k}" placeholder="Search ideas, materials or categories" value="${esc(FS[k].q)}" aria-label="Search"></div><div class="bar" style="margin-top:-8px">${['All',...CATS].map(c=>`<button class="chip ${FS[k].c===c?'on':''}" data-a="cat" data-k="${k}" data-c="${c}">${c}</button>`).join('')}</div><div class="grid" id="g-${k}">${gridH(k)}</div>`;
+const home=()=>{const kg=Math.round(all().length*1.5);return`
+<section class="hero"><div><h1>Give Your Things a Second Chance.</h1><p>Second Chance is a community for reusing, recycling and creatively transforming what you would otherwise throw away. One person’s waste can become another person’s treasure.</p><div class="row"><a class="btn" href="#explore">Explore Ideas</a><a class="btn o" href="#upload">Share Your Project</a></div></div>
+<div class="pairs"><div class="pair"><div><small>Before</small>🍾</div><b>→</b><div><small>After</small>🌱</div></div><div class="pair"><div><small>Before</small>👖</div><b>→</b><div><small>After</small>👜</div></div><div class="pair"><div><small>Before</small>🪵</div><b>→</b><div><small>After</small>🪑</div></div></div></section>
+<section class="sec"><h2>Featured projects</h2><div class="grid">${P.slice(0,3).map(card).join('')}</div></section>
+<section class="sec"><h2>How it works</h2><div class="steps"><div class="step"><span>🔎</span><h3>Discover</h3><p>Search by material, or pick a category and find an idea for the thing you have.</p></div><div class="step"><span>🛠️</span><h3>Make</h3><p>Follow the materials list and steps. Save favourites to come back to.</p></div><div class="step"><span>📤</span><h3>Share</h3><p>Upload your result so others can like it, save it and try it too.</p></div></div></section>
+<section class="sec"><h2>Our shared impact</h2><div class="stats"><div class="stat"><b class="cnt" data-n="${P.length}">0</b>reuse ideas</div><div class="stat"><b class="cnt" data-n="${gal().length}">0</b>community projects</div><div class="stat"><b class="cnt" data-n="${kg}">0</b>kg waste kept out of landfill</div><div class="stat"><b class="cnt" data-n="${Math.round(kg*.9)}">0</b>kg CO₂ avoided</div></div><p class="note" style="margin-top:12px">Estimates assume about 1.5 kg of waste per project. Numbers grow as members share.</p></section>
+<section class="sec"><h2>From the community</h2><div class="grid">${gal().slice(0,3).map(card).join('')}</div><p style="margin-top:16px"><a class="btn o" href="#gallery">See all community projects</a></p></section>`};
+const explore=()=>`<section class="sec"><h1>Explore ideas</h1><p>Search or filter the library. Not sure where to start? Try one of these.</p><div class="row">${['bottle','jar','jeans','pallet','cardboard','phone'].map(t=>`<button class="chip" data-a="sug" data-t="${t}">${t}</button>`).join('')}</div><div class="row" style="margin-top:12px">${Object.keys(XF).map(x=>`<button class="chip ${FS.e.x===x?'on':''}" data-a="xf" data-x="${x}">${x}</button>`).join('')}</div>${bar('e')}</section>`;
+const projects=()=>`<section class="sec"><h1>DIY projects</h1><div class="split"><div class="list">${CATS.map(c=>{const l=all().filter(p=>p.c===c);return l.length?`<h4>${c}</h4>`+l.map(p=>`<button class="${p.id===sel?'on':''}" data-a="sel" data-id="${p.id}">${esc(p.t)}</button>`).join(''):''}).join('')}</div><div id="pd" style="background:var(--card);border-radius:20px;box-shadow:0 6px 24px rgba(31,45,36,.08)">${detail(find(sel)||P[0])}</div></div></section>`;
+const gallery=()=>`<section class="sec"><h1>Community gallery</h1><p>Projects made by members. Like what you love and save what you want to try.</p>${bar('g')}</section>`;
+const upload=()=>`<section class="sec"><h1>Share your project</h1>${okMsg?`<div class="ok" role="status"><b>Project published.</b> “${esc(okMsg)}” is now in the community gallery. You earned 10 Eco Points. <a href="#gallery">Open the gallery</a></div>`:''}<form id="uf" novalidate>
+<label>Project title<input name="t" maxlength="80"><span class="err" id="e-t"></span></label>
+<label>Your name<input name="au" maxlength="40"><span class="err" id="e-au"></span></label>
+<label>Category<select name="c"><option value="">Choose a category</option>${CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select><span class="err" id="e-c"></span></label>
+<label>Difficulty<select name="d"><option value="">Choose a level</option><option>Easy</option><option>Medium</option><option>Hard</option></select><span class="err" id="e-d"></span></label>
+<label>Time needed<input name="tm" placeholder="e.g. 2 hrs" maxlength="20"><span class="err" id="e-tm"></span></label>
+<label>Description<textarea name="s" rows="3"></textarea><span class="err" id="e-s"></span></label>
+<label>Materials used (one per line)<textarea name="m" rows="3"></textarea><span class="err" id="e-m"></span></label>
+<label>Steps followed (one per line)<textarea name="st" rows="4"></textarea><span class="err" id="e-st"></span></label>
+<label>Photo (optional)<input type="file" name="f" accept="image/*"><span class="err" id="e-f"></span></label>
+<div><button class="btn" type="submit">Publish project</button></div></form>
+<h2 style="margin-top:48px">My projects</h2><div class="grid">${user.length?user.map(p=>card(p).replace('</div></div></article>',`<button class="ib" data-a="del" data-id="${p.id}">Delete</button></div></div></article>`)).join(''):'<p class="empty" style="text-align:left">You haven’t shared anything yet. Your projects will appear here and in the gallery.</p>'}</div></section>`;
+const foot=()=>`<footer style="margin:40px -20px 0"><div class="w"><b style="font:700 1.2rem Fraunces,Georgia,serif">Second Chance</b><p>Give everything a second life.</p><p><a href="#home">Home</a><a href="#explore">Explore</a><a href="#projects">Projects</a><a href="#gallery">Community</a><a href="#idea">Share Your Idea</a><a href="#login">Account</a><a href="#admin">Admin</a><a href="#collection">Collection</a><a href="#dashboard">Dashboard</a></p><p><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://www.pinterest.com" target="_blank" rel="noopener">Pinterest</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></p></div></footer>`;
+const pages={home,explore,projects,gallery,upload};
+function counters(){document.querySelectorAll('.cnt').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(t0)})}
+function render(top){
+let k=pages[location.hash.slice(1)]?location.hash.slice(1):'home';
+/* Route-level authentication: protected pages are never rendered for signed-out visitors. */
+if(['dashboard','upload'].includes(k)&&!ME){
+  if(location.hash!=='#login')location.hash='#login';
+  k='login';
+}
+if(k==='admin'&&(!ME||!mod)){
+  if(!ME&&location.hash!=='#login')location.hash='#login';
+  k='login';
+}
+$('#app').innerHTML=pages[k]()+foot();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));if(top)scrollTo(0,0);if(k==='home')counters();const dl=$('#dl');if(dl)dl.textContent='My Dashboard · '+pts()+' pts';if(cur&&dlg.open){const q=find(cur);dlg.innerHTML=q?detail(q):bdetail(baAll().find(x=>x.id===cur))}}
+addEventListener('hashchange',()=>{if(dlg.open)dlg.close();okMsg=location.hash!=='#upload'?null:okMsg;render(1)});
+const saveFav=()=>ls.set('sc_fav',fav),toggle=(a,id)=>{const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.target===dlg)return dlg.close();if(!b)return;const a=b.dataset.a,id=b.dataset.id,k=b.dataset.k;
+if(a==='open'){if(dlg.open)dlg.close();TUT=id;ls.set('sc_tut',id);cur=null;location.hash==='#tutorial'?render(1):location.hash='#tutorial'}
+else if(a==='close')dlg.close();
+else if(a==='fav'){toggle(fav,id);saveFav();toast(fav.includes(id)?'Saved to My Collection':'Removed from My Collection');render()}
+else if(a==='like'){toggle(lk,id);ls.set('sc_lk',lk);render()}
+else if(a==='sel'){sel=id;render();$('#pd').scrollIntoView({behavior:'smooth',block:'start'})}
+else if(a==='cat'){FS[k].c=b.dataset.c;render()}
+else if(a==='sug'){FS.e.q=b.dataset.t;FS.e.c='All';render();$('#g-e').scrollIntoView({behavior:'smooth'})}
+else if(a==='del'&&confirm('Delete this project?')){user=user.filter(p=>p.id!==id);ls.set('sc_user',user);fav=fav.filter(x=>x!==id);saveFav();render()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&e.target.type==='search'){FS[k].q=e.target.value;$('#g-'+k).innerHTML=gridH(k)}});
+document.addEventListener('change',e=>{if(e.target.name!=='f')return;const f=e.target.files[0],er=$('#e-f');img=null;er.textContent='';if(!f)return;if(!f.type.startsWith('image/')){er.textContent='Choose an image file (JPG, PNG or WebP).';e.target.value='';return}
+const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7)};im.onerror=()=>{er.textContent='That image could not be read. Try another file.'};im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener('submit',e=>{if(e.target.id!=='uf')return;e.preventDefault();
+if(!ME){toast('Please log in before submitting a project');location.hash='#login';return}
+const f=e.target,v=n=>f.elements[n].value.trim();
+const R={t:[3,'Add a title of at least 3 characters.'],au:[2,'Enter your name.'],c:[1,'Choose a category.'],d:[1,'Choose a difficulty level.'],tm:[1,'Enter the time needed, such as 2 hrs.'],s:[20,'Describe your project in at least 20 characters.'],m:[3,'List the materials you used.'],st:[10,'Describe the steps in at least 10 characters.']};
+let bad=null;for(const n in R){const ok=v(n).length>=R[n][0];$('#e-'+n).textContent=ok?'':R[n][1];if(!ok&&!bad)bad=n}
+if(bad)return f.elements[bad].focus();
+if(user.some(u=>u.t.toLowerCase()===v('t').toLowerCase())){$('#e-t').textContent='You already shared a project with this title.';return f.elements.t.focus()}
+const L=s=>v(s).split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const p={id:'u'+Date.now(),t:v('t'),au:v('au'),c:CATS[+v('c')],d:v('d'),tm:v('tm'),s:v('s'),m:L('m'),st:L('st'),img,lk:0};
+user.unshift(p);if(!ls.set('sc_user',user)){user.shift();$('#e-f').textContent='Storage is full. Remove a project or use a smaller photo.';return}
+award('up:'+p.id,10,'Uploaded: '+p.t);okMsg=p.t;img=null;render(1)});
+/* ===== Eco Points, progress tracker, collection, dashboard ===== */
+let eco=ls.get('sc_eco',{done:{},prog:{},log:[]});
+const saveEco=()=>ls.set('sc_eco',eco),pts=()=>eco.log.reduce((s,x)=>s+x.pts,0),cnt=pre=>Object.keys(eco.done).filter(k=>k.startsWith(pre)).length;
+function award(key,n,label){if(eco.done[key])return false;eco.done[key]=1;eco.log.unshift({t:Date.now(),pts:n,label});saveEco();toast('+'+n+' Eco Points: '+label);return true}
+function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;(dlg.open?dlg:document.body).appendChild(t);setTimeout(()=>t.remove(),2600)}
+function stepsOld(p){const d=eco.prog[p.id]||[],n=p.st.length,c=p.st.filter((_,i)=>d[i]).length,pc=Math.round(c/n*100);
+return `<h3>Steps</h3><div class="pbar"><i style="width:${pc}%"></i></div><p class="note">${c} of ${n} steps done (${pc}%)</p><ol class="chk">${p.st.map((x,i)=>`<li><label><input type="checkbox" data-step="${i}" data-id="${p.id}" ${d[i]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ol>${eco.done['done:'+p.id]?'<p class="ok">🎉 Project completed! You earned 20 Eco Points.</p>':''}`}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.step==null)return;const p=find(t.dataset.id);if(!p)return;const d=eco.prog[p.id]||(eco.prog[p.id]=[]);d[+t.dataset.step]=t.checked;
+if(p.st.every((_,i)=>d[i]))award('done:'+p.id,20,'Completed: '+p.t);else saveEco();render()});
+const BADGES=[['First Step','Complete your first DIY',()=>cnt('done:'),1],['Creative Mind','Upload 5 projects',()=>cnt('up:'),5],['Eco Explorer','Complete 10 DIY projects',()=>cnt('done:'),10],['Waste Warrior','Complete 20 DIY projects',()=>cnt('done:'),20]];
+pages.collection=()=>{const l=all().filter(p=>fav.includes(p.id));return `<section class="sec"><h1>My collection</h1><p>Projects you bookmarked. Tap Saved on a card to remove it.</p><div class="grid">${l.length?l.map(card).join(''):'<p class="empty">Nothing saved yet. Tap Save on a project in <a href="#explore">Explore Ideas</a> and it will appear here.</p>'}</div></section>`};
+pages.dashboard=()=>{const nx=BADGES.find(b=>b[2]()<b[3]),ip=all().filter(p=>(eco.prog[p.id]||[]).some(Boolean)&&!eco.done['done:'+p.id]);
+return `<section class="sec"><h1>My dashboard</h1><div class="stats"><div class="stat"><b>${pts()}</b>Eco Points</div><div class="stat"><b>${cnt('done:')}</b>completed DIYs</div><div class="stat"><b>${fav.length}</b>saved projects</div><div class="stat"><b>${user.length}</b>uploaded projects</div><div class="stat"><b>${ord.length}</b>market orders</div><div class="stat"><b>${baU.length}</b>transformations</div><div class="stat"><b>${ideas.length}</b>ideas submitted</div></div>
+<h2 style="margin-top:40px">Badges</h2>${nx?`<p>Next badge: <b>${nx[0]}</b> (${nx[2]()} of ${nx[3]})</p><div class="pbar"><i style="width:${nx[2]()/nx[3]*100}%"></i></div>`:'<p>You have earned every badge.</p>'}<div class="steps" style="margin-top:16px">${BADGES.map(b=>{const h=b[2]()>=b[3];return `<div class="step" style="${h?'':'opacity:.55'}"><span>${h?'🏅':'🔒'}</span><h3>${b[0]}</h3><p>${b[1]}</p></div>`}).join('')}</div>
+<h2 style="margin-top:40px">In progress</h2>${ip.length?ip.map(p=>{const d=eco.prog[p.id];return `<div class="act"><span>${esc(p.t)} (${Math.round(p.st.filter((_,i)=>d[i]).length/p.st.length*100)}%)</span><button class="btn" data-a="open" data-id="${p.id}">Continue</button></div>`}).join(''):'<p class="note">No projects in progress. Open a project and tick off its steps.</p>'}
+<h2 style="margin-top:40px">Activity history</h2>${eco.log.length?eco.log.map(x=>`<div class="act"><span>${esc(x.label)}</span><b>+${x.pts} · ${new Date(x.t).toLocaleDateString()}</b></div>`).join(''):'<p class="note">No activity yet. Finish a project or share one to earn points.</p>'}
+<p class="note" style="margin-top:16px">Points are saved in this browser and each action earns points only once.</p></section>`};
+/* ===== Phase 2-5: more DIYs, filters, scanner, before/after, community, leaderboard, marketplace ===== */
+const NEW=`Hanging Bottle Planter~0~Easy~35 min~60~🍾~🪴~A hanging planter that saves floor space.~Plastic bottle,Rope,Soil,Small plant~Cut a window in the bottle side and sand the edge.|Punch two holes near the neck and thread rope.|Add soil and a plant, then hang it.
+Bottle Pen Stand~0~Easy~20 min~20~🍾~✏️~A neat pen holder from a bottle bottom.~Plastic bottle,Scissors,Coloured paper,Glue~Cut the bottle to about 10 cm high.|Cover it with coloured paper.|Fill it with pens and brushes.
+Vertical Bottle Garden~0~Medium~2 hrs~150~🍾~🥬~A hanging wall garden for herbs and greens.~6 plastic bottles,Rope,Soil,Seedlings~Cut a long opening in each bottle.|Thread rope through the bottles in a column.|Fill with soil, plant and hang on a sunny wall.
+Bottle Drip Irrigation~0~Easy~15 min~10~🍾~💧~Water plants slowly while you are away.~Plastic bottle,Needle (adult use),Plant pots~Poke 2 tiny holes in the cap.|Fill with water and press the neck upside down into the soil.|Refill every few days.
+Bottle Cap Coasters~0~Easy~1 hr~40~🧴~🪙~Colourful coasters from collected caps.~Bottle caps,Strong glue,Cork sheet~Wash and sort the caps by colour.|Glue them in a flat circle pattern.|Back with cork and dry overnight.
+Newspaper Basket~1~Medium~2 hrs~30~📰~🧺~A woven storage basket from rolled newspaper.~Newspaper,Glue,Paint,Varnish~Roll sheets into tight tubes.|Weave the tubes around a base and glue.|Paint and varnish to seal.
+Paper Gift Bags~1~Easy~20 min~10~📄~🛍️~Pretty gift bags from old magazines or posters.~Large paper,Glue,String~Fold the paper into a tube and glue the side.|Fold the bottom flat and glue.|Punch holes and tie string handles.
+Cardboard Photo Frame~1~Easy~40 min~20~📦~🖼️~A decorated frame from spare cardboard.~Cardboard,Craft glue,Paint,Ruler~Cut two same-size pieces and cut a window in one.|Glue three sides together.|Paint it and add a stand.
+Magazine Wall Art~1~Easy~1 hr~30~📖~🎨~Rolled magazine pages become colourful wall art.~Old magazines,Glue,Cardboard backing~Roll strips into small spirals.|Arrange them in a pattern on the cardboard.|Glue and hang.
+Fabric Bookmarks~2~Easy~30 min~10~🧵~🔖~Small gifts from leftover fabric scraps.~Fabric scraps,Needle,Thread~Cut two strips of equal size.|Stitch them together and turn inside out.|Press flat and add a tassel.
+Scrunchies from Leftover Fabric~2~Easy~25 min~20~🧵~🎀~Hair scrunchies in half an hour.~Fabric strip,Elastic band,Needle,Thread~Fold the strip lengthwise and stitch the long side.|Thread the elastic through.|Sew the ends together.
+Denim Pocket Organiser~2~Medium~1 hr~40~👖~🗂️~Back pockets become a wall organiser.~Old jeans,Scissors,Needle,Thread,Wooden stick~Cut the pockets with a border.|Hem the edges.|Stitch the pockets onto a fabric panel and hang it.
+Old Saree Cushion Cover~2~Medium~1.5 hrs~60~🥻~🛋️~A festive cushion cover from saree cloth.~Old saree piece,Needle,Thread,Buttons~Cut two squares slightly larger than the cushion.|Stitch three sides inside out.|Add buttons on the open side.
+Decorative Storage Jars~3~Easy~45 min~50~🫙~🍯~Pretty pantry jars from used jars.~Glass jars,Paint,Chalk labels~Soak and scrub off the labels.|Paint or wrap with twine.|Add chalk labels.
+Mini Terrarium~3~Medium~1 hr~150~🫙~🌵~A tiny garden in a jar.~Large jar,Pebbles,Soil,Small succulents~Add pebbles, then soil.|Plant the succulents gently.|Add only a few drops of water.
+Painted Glass Vase~3~Easy~40 min~80~🍾~🏺~A bottle becomes a hand-painted vase.~Glass bottle,Acrylic paint,Brush,Sealant~Wash and dry the bottle.|Paint a pattern in thin coats.|Seal and dry for a day.
+Glass Jar Desk Organiser~3~Easy~30 min~30~🫙~🖊️~Stationery stays tidy in jars.~3 small jars,Wooden board,Glue~Clean the jars.|Glue them in a row on a board.|Fill with supplies.
+Scrap Wood Photo Frame~4~Medium~1.5 hrs~100~🪵~🖼️~A rustic frame from leftover planks.~Scrap wood,Sandpaper,Wood glue,Glass sheet (cut by a shop)~Sand all four pieces.|Glue the corners and clamp.|Add the photo and backing.
+Wooden Desk Organiser~4~Medium~2 hrs~150~🪵~🗃️~Compartments from wood offcuts.~Scrap wood,Wood glue,Sandpaper~Sand every piece.|Glue into boxes of different sizes.|Dry it and finish with oil.
+Small Decorative Shelf~4~Hard~3 hrs~300~🪵~📚~A neat wall shelf for plants and books.~Wood plank,Brackets,Screws,Sandpaper~Sand and finish the plank.|Mark the wall using a spirit level.|Screw on the brackets and place the plank.
+Wooden Pallet Planter~4~Medium~2.5 hrs~200~🪵~🌿~A vertical planter from pallet planks.~Pallet planks,Nails,Landscape cloth,Soil~Sand the planks and build a box.|Line it with cloth.|Fill with soil and plants.
+Cable Organiser~5~Easy~20 min~10~🔌~🧷~Tidy cables with cardboard tubes.~Cardboard tubes,Paint,Glue~Cut tubes into hand-width pieces.|Paint them.|Wrap the cables and tuck inside.
+Computer Part Decor~5~Easy~1 hr~50~💻~🤖~Non-working parts become a desk sculpture.~Dead non-working parts (cleaned),Glue,Gloves~Choose parts with no battery or sharp pins.|Arrange a robot or abstract shape.|Glue firmly and display.
+Keyboard Key Art~5~Easy~1 hr~60~⌨️~🖼️~A wall word from old keys.~Old keycaps,Glue,Frame~Pop the keys off gently.|Arrange a word on a board.|Glue and frame.
+CD Wall Art~5~Easy~45 min~30~💿~🪞~Shiny mosaic art from old CDs.~Old CDs,Scissors (adult),Glue,Backing board~Cut CDs into small pieces carefully with gloves on.|Arrange into a pattern.|Glue and seal the edges.
+Tin Can Pen Holder~6~Easy~30 min~20~🥫~✏️~A bright desk pen holder.~Clean tin can,Paint,Sandpaper~Smooth any sharp edge with sandpaper.|Paint the outside.|Let it dry and use.
+Tyre Planter~6~Medium~1.5 hrs~100~🛞~🌻~A bold garden planter from a scrap tyre.~Old tyre,Paint,Soil~Wash the tyre.|Paint with outdoor paint.|Fill with soil and plant flowers.
+Egg Carton Seed Starter~6~Easy~15 min~10~🥚~🌱~Start seeds in the cells.~Egg carton,Soil,Seeds~Poke drainage holes.|Fill with soil and sow.|Plant the cell into the garden later.
+Broken Mug Planter~6~Easy~25 min~30~☕~🪴~Chipped mugs hold succulents.~Chipped mug (smooth edges only),Soil,Succulent~Check the edges and skip the mug if it is sharp.|Add pebbles and soil.|Plant the succulent.
+Storage Crate Organiser~6~Easy~30 min~100~🧺~🗄️~Reusable storage for toys or books.~Plastic or wooden crate,Paint,Cloth liner~Clean the crate.|Paint or line it.|Stack and label.
+Old Suitcase Storage Table~6~Hard~3 hrs~400~🧳~🪑~A suitcase turned into a storage side table.~Old suitcase,Table legs,Screws,Paint~Remove the lid if needed.|Fix legs under the base.|Paint, line and use as storage.`.split('\n').map((l,i)=>{const r=l.split('~');return{id:'n'+i,t:r[0],c:CATS[+r[1]],d:r[2],tm:r[3],bd:+r[4],b:r[5],a:r[6],s:r[7],m:r[8].split(','),st:r[9].split('|'),au:'',lk:0}});
+P.push(...NEW);
+const BD=[40,30,150,120,400,80,100,60,30,20,10,300,120,350,20],SAFE=['Use scissors and craft knives carefully; ask an adult to help with cutting.','Keep paper projects away from open flames.','Take care with needles and scissors.','Wear gloves and never use cracked or chipped glass.','Wear gloves and goggles when sanding or cutting, and check for nails.','Use only non-working, cleaned parts: no batteries, no opening power supplies. Wear gloves.','Wash items well and smooth sharp rims before use.'];
+[...P.slice(0,11),...C].forEach((p,i)=>p.bd=BD[i]);[...P,...C].forEach(p=>p.sf=SAFE[CATS.indexOf(p.c)]);
+C.forEach((p,i)=>{p.ra=[4.5,4.2,4.8,4][i];p.rn=[8,5,12,3][i]});
+const mins=t=>parseFloat(t)*(/hr/.test(t)?60:1);
+const XF={'Beginner-friendly':p=>p.d==='Easy','Under 30 min':p=>mins(p.tm)<=30,'Under ₹100':p=>p.bd!=null&&p.bd<100,'Under ₹200':p=>p.bd!=null&&p.bd<200,'Medium & advanced':p=>p.d!=='Easy'};
+const F=(l,h,n)=>`<label>${l}${h}<span class="err" id="e-${n}"></span></label>`;
+const V=(f,rs)=>{let bad=null;for(const[n,ok,m]of rs){const el=$('#e-'+n);if(el)el.textContent=ok?'':m;if(!ok&&!bad)bad=n}if(bad&&f.elements[bad])f.elements[bad].focus();return!bad};
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(f)});
+BADGES.push(['Transformation Master','Share 5 before-and-after transformations',()=>cnt('ba:'),5]);
+/* community: ratings, comments, share */
+let cm=ls.get('sc_cm',{});const SEEDC={c1:[{n:'Priya S.',t:'Looks great, I made one for my balcony!'}],c3:[{n:'Rahul D.',t:'Sand the edges well. Lovely sound.'}]};
+const avg=p=>{const m=(cm[p.id]||{}).me||0,n=(p.rn||0)+(m?1:0);return n?((p.ra||0)*(p.rn||0)+m)/n:0};
+function social(p){const m=cm[p.id]||{c:[],me:0},n=(p.rn||0)+(m.me?1:0),cs=[...(SEEDC[p.id]||[]),...m.c];
+return `<div class="soc"><h3 style="margin-top:20px">Rating: ${n?avg(p).toFixed(1)+' ★ ('+n+')':'not rated yet'}</h3><div class="row">${[1,2,3,4,5].map(v=>`<button class="ib" data-a="rate" data-id="${p.id}" data-v="${v}" aria-pressed="${m.me===v}">${v}★</button>`).join('')}<button class="ib" data-a="share" data-id="${p.id}">Share</button><button class="ib" data-a="report" data-id="${p.id}">⚑ Report</button></div><h3 style="margin-top:16px">Comments</h3>${cs.map(c=>`<p><b>${esc(c.n)}:</b> ${esc(c.t)}</p>`).join('')||'<p class="note">No comments yet. Be the first.</p>'}<input class="cn" placeholder="Your name" value="${esc(ls.get('sc_me',''))}" maxlength="30"><textarea class="ct" rows="2" placeholder="Write a comment" style="margin-top:8px"></textarea><div class="err cerr"></div><button class="btn" data-a="cmt" data-id="${p.id}" style="margin-top:8px">Post comment</button></div>`}
+/* before & after */
+const baSeed=[['b1','Bottle Wall Planters',0,'Neha K.','Cut, painted and mounted on a fence.','Plastic bottles,Paint,Rope','🍾','🌿',17],['b2','Jeans to Market Tote',2,'Arjun V.','Old jeans stitched into a sturdy bag.','Old jeans,Thread','👖','👜',12],['b3','Pallet to Garden Seat',4,'Sana B.','Two pallets sanded and sealed.','Pallets,Sealant,Screws','🪵','🪑',25],['b4','Jar Lantern Set',3,'Tara D.','Jars painted and lit with LED lights.','Glass jars,Paint,LED lights','🫙','🏮',9]].map(r=>({id:r[0],t:r[1],c:CATS[r[2]],au:r[3],s:r[4],m:r[5].split(','),b:r[6],a:r[7],lk:r[8]}));
+let baU=ls.get('sc_ba',[]);FS.b={q:'',c:'All'};const baAll=()=>[...baU,...baSeed];
+const half=(p,k)=>p[k+'i']?`<img src="${p[k+'i']}" alt="${k==='b'?'Before':'After'}">`:`<div class="tile" style="--h:${k==='b'?30:110}">${p[k]}</div>`;
+const pair2=p=>`<div class="two2"><div class="th">${half(p,'b')}<small class="lb">Before</small></div><div class="th">${half(p,'a')}<small class="lb">After</small></div></div>`;
+const likeB=p=>`<button class="ib" data-a="like" data-id="${p.id}" aria-pressed="${lk.includes(p.id)}">♥ ${likes(p)}</button>`;
+const bcard=p=>`<article class="card">${pair2(p)}<div class="cb"><span class="tag">${esc(p.c)}</span><h3>${esc(p.t)}</h3><p class="meta">by ${esc(p.au)}</p><p>${esc(p.s)}</p><div class="row"><button class="btn" data-a="bopen" data-id="${p.id}">View transformation</button>${likeB(p)}</div></div></article>`;
+const bdetail=p=>`<div class="dd"><div class="row" style="justify-content:space-between"><span class="tag">${esc(p.c)}</span><button class="ib" data-a="close">Close</button></div><h2>${esc(p.t)}</h2><p class="meta">Created by ${esc(p.au)}</p><div style="margin:12px 0">${pair2(p)}</div><p>${esc(p.s)}</p><h3>Materials</h3><ul>${p.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${likeB(p)}</div>`;
+pages.ba=()=>`<section class="sec"><h1>Before &amp; After</h1><p>See how everyday objects were transformed by our community.</p>${bar('b')}<h2 style="margin-top:48px">Share your transformation</h2><form id="baf" novalidate>${F('Project title','<input name="t" maxlength="60">','t')}${F('Your name','<input name="au" maxlength="40">','au')}${F('Category','<select name="c"><option value="">Choose a category</option>'+CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join('')+'</select>','c')}${F('Short description','<textarea name="s" rows="3"></textarea>','s')}${F('Materials used (comma separated)','<input name="m">','m')}${F('Before photo','<input type="file" name="pb" accept="image/*">','pb')}${F('After photo','<input type="file" name="pa" accept="image/*">','pa')}<div><button class="btn" type="submit">Publish transformation</button></div></form></section>`;
+/* scanner (object-based mode) */
+const OBJ={'plastic bottle':['bottle',0],'glass jar':['jar',3],'tin can':['can',6],cardboard:['cardboard|box|carton',1],newspaper:['newspaper|paper|magazine',1],'old jeans':['denim|jeans',2],'old t-shirt':['shirt|fabric',2],'wood pallet':['pallet|wood|crate',4],'old tyre':['tyre',6],'old mug':['mug|teacup',6],'old cd':['cd|disc',5],'old keyboard':['keyboard|key',5],'egg carton':['egg|carton',6],'old suitcase':['suitcase',6]};
+async function recognizeImage(file){/* TODO: call a real image-recognition API here and return an object name, or null. */return null}
+function suggest(n){const o=Object.entries(OBJ).find(([k])=>n.includes(k)||k.includes(n)),w=n.split(/\s+/).map(x=>x.replace(/[^a-z0-9]/g,'')).filter(x=>x.length>2).join('|'),re=new RegExp(o?o[1][0]:(w||'^$'),'i'),sc=p=>(re.test(p.t)?2:0)+(re.test(p.m.join(' '))?1:0);
+const l=all().filter(p=>sc(p)>0).sort((a,b)=>sc(b)-sc(a));if(o)for(const p of all())if(l.length<5&&p.c===CATS[o[1][1]]&&!l.includes(p))l.push(p);return l.slice(0,6)}
+const scard=p=>`<article class="card"><div class="th">${tile(p)}</div><div class="cb"><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><p class="meta"><b>Materials:</b> ${esc(p.m.join(', '))}</p><p class="meta">${p.d}, ${esc(p.tm)}, ₹${p.bd??'-'}</p><div class="row"><button class="btn" data-a="open" data-id="${p.id}">View DIY</button></div></div></article>`;
+pages.scanner=()=>`<section class="sec"><h1>AI Waste Scanner</h1><p class="ok"><b>Mode: object-based suggestions.</b> This is not AI image recognition. Upload a photo, confirm what the object is, and we suggest matching ideas from our library. A real vision API can be connected later in <code>recognizeImage()</code>.</p><div class="two"><div><label>Photo of the object<input type="file" id="sf" accept="image/*"></label><div id="sp" style="margin-top:8px"></div></div><div><label>What is this object?<input id="sn" list="ol" placeholder="e.g. plastic bottle, old jeans" maxlength="40"></label><datalist id="ol">${Object.keys(OBJ).map(k=>`<option value="${k}">`).join('')}</datalist><p class="err" id="se"></p><button class="btn" data-a="scan">Get reuse ideas</button></div></div><div id="sr" class="grid" style="margin-top:28px"></div></section>`;
+document.addEventListener('change',async e=>{if(e.target.id!=='sf')return;const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('#se').textContent='Please choose an image file.';return}$('#sp').innerHTML=`<img src="${URL.createObjectURL(f)}" alt="Your object" style="max-width:100%;border-radius:12px">`;const g=await recognizeImage(f);if(g)$('#sn').value=g});
+/* leaderboard */
+let LB='w';const DEMO=[['Aarav M.','🧑‍🌾',640,90,22,4],['Diya P.','👩‍🎨',560,120,19,3],['Rohan S.','🧑‍🔧',410,60,14,3],['Meera K.','👩‍🌾',300,75,10,2],['Kabir J.','🧑‍🎓',210,30,7,1],['Ishita R.','👩‍🔬',150,45,5,1]].map(r=>({n:r[0],av:r[1],a:r[2],w:r[3],c:r[4],b:r[5]}));
+pages.leaders=()=>{const me={n:ls.get('sc_me','')||'You',av:'🙂',a:pts(),w:eco.log.filter(x=>Date.now()-x.t<6048e5).reduce((s,x)=>s+x.pts,0),c:cnt('done:'),b:BADGES.filter(b=>b[2]()>=b[3]).length,me:1},pv=r=>LB==='w'?r.w:r.a,rows=[...DEMO,me].sort((x,y)=>pv(y)-pv(x)||x.me-y.me);
+return `<section class="sec"><h1>Creative leaderboard</h1><p class="note">Other members are labelled demo accounts with sample data. Only your own row is real progress from this browser.</p><div class="row"><button class="chip ${LB==='w'?'on':''}" data-a="lb" data-v="w">This week</button><button class="chip ${LB==='a'?'on':''}" data-a="lb" data-v="a">All time</button></div><p style="margin-top:12px">Your rank: <b>#${rows.indexOf(me)+1}</b> of ${rows.length} with ${pv(me)} points</p><div class="pod">${rows.slice(0,3).map((r,j)=>`<div class="${r.me?'me':''}"><div style="font-size:1.6rem">${['🥇','🥈','🥉'][j]}</div><span class="av">${r.av}</span><h3>${esc(r.n)}${r.me?'':' (demo)'}</h3><b>${pv(r)} pts</b><p class="note">${r.c} done · ${r.b} badges</p></div>`).join('')}</div>${rows.map((r,j)=>`<div class="act ${r.me?'me':''}"><span>#${j+1} <span class="av" style="width:32px;height:32px;font-size:1rem">${r.av}</span> ${esc(r.n)}${r.me?' (you)':' (demo)'}</span><span>${pv(r)} pts · ${r.c} done · ${r.b} 🏅</span></div>`).join('')}</section>`};
+/* marketplace (prototype) */
+const MC=['Home Decor','Handmade Accessories','Recycled Art','Stationery','Planters and Gardening','Utility Products','Other Creative Products'];
+const MKS=[['m1','Bottle Planter Set (3)',4,'Three painted planters made from plastic bottles.','Plastic bottles,Acrylic paint,Jute rope',249,8,'Kavya (demo seller)','🪴'],['m2','Denim Patch Coasters',0,'Set of 4 coasters from old jeans.','Old denim,Thread',180,10,'Rahul (demo seller)','👖'],['m3','Cardboard Desk Organiser',3,'Sturdy organiser with 4 compartments.','Cardboard,Paper,Glue',150,6,'Kavya (demo seller)','🗂️'],['m4','Tin Can Lantern',0,'Hand-punched lantern for balconies.','Tin can,Paint',220,5,'Imran (demo seller)','🏮'],['m5','CD Mosaic Wall Art',2,'Shiny framed mosaic from old CDs.','Old CDs,Wood frame',399,3,'Imran (demo seller)','💿'],['m6','T-shirt Yarn Pouch',1,'Soft zip pouch from recycled t-shirt yarn.','Old t-shirts,Zip',199,12,'Rahul (demo seller)','👝']].map(r=>({id:r[0],t:r[1],c:MC[r[2]],s:r[3],m:r[4].split(','),pr:r[5],q:r[6],sl:r[7],e:r[8],ph:[]}));
+let mkt=ls.get('sc_mk',null)||MKS,ord=ls.get('sc_ord',[]);const MS={q:'',c:'All',s:''};
+const pimg=(p,i=0)=>p.ph[i]?`<img src="${p.ph[i]}" alt="${esc(p.t)}">`:`<div class="tile" style="--h:${p.e.codePointAt(0)%360}">${p.e}</div>`;
+const mgrid=()=>{const l=mkt.filter(p=>(MS.c==='All'||p.c===MS.c)&&(p.t+p.s+p.m.join(' ')).toLowerCase().includes(MS.q.toLowerCase()));if(MS.s)l.sort((a,b)=>MS.s==='lo'?a.pr-b.pr:b.pr-a.pr);return l.length?l.map(p=>`<article class="card"><div class="th">${pimg(p)}</div><div class="cb"><span class="tag">${esc(p.c)}</span><h3>${esc(p.t)}</h3><p><b>₹${p.pr}</b> · by ${esc(p.sl)}</p><p>${esc(p.s)}</p><div class="row"><button class="btn" data-a="mview" data-id="${p.id}">View Product</button><span class="note">${p.q>0?p.q+' left':'Sold out'}</span></div></div></article>`).join(''):'<p class="empty">No products found.</p>'};
+const mdetail=p=>`<div class="dd"><div class="row" style="justify-content:space-between"><span class="tag">${esc(p.c)}</span><button class="ib" data-a="close">Close</button></div><h2>${esc(p.t)}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${(p.ph.length?p.ph:[0]).map((_,i)=>`<div class="th" style="border-radius:12px">${pimg(p,i)}</div>`).join('')}</div><p style="margin-top:12px">${esc(p.s)}</p><p><b>₹${p.pr}</b> · ${p.q>0?p.q+' available':'Sold out'}</p><p class="meta">Seller: ${esc(p.sl)}</p><h3>Materials used</h3><ul>${p.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" data-a="buy" data-id="${p.id}" ${p.q>0?'':'disabled'}>Buy Now</button></div>`;
+const bform=p=>`<div class="dd"><h2>Order: ${esc(p.t)}</h2><p class="ok"><b>Prototype only.</b> No real payment or delivery happens. Use demo details, not real personal information.</p><form id="of" data-id="${p.id}" novalidate style="display:grid;gap:12px">${F('Buyer name','<input name="n">','n')}${F('Delivery address','<textarea name="ad" rows="2"></textarea>','ad')}${F('City','<input name="ci">','ci')}${F('PIN code (6 digits)','<input name="pn" inputmode="numeric" maxlength="6">','pn')}${F('Contact number (10 digits, demo)','<input name="ph" inputmode="numeric" maxlength="10">','ph')}${F('Quantity','<input name="q" type="number" min="1" max="'+p.q+'" value="1">','q')}<p><b>Total: ₹<span id="tot">${p.pr}</span></b> (₹${p.pr} each, demo cash on delivery)</p><div class="row"><button class="btn" type="submit">Confirm order</button><button class="ib" type="button" data-a="mview" data-id="${p.id}">Back</button></div></form></div>`;
+pages.market=()=>`<section class="sec"><h1>Marketplace</h1><p><b>Turn Waste into Worth.</b> Handmade products made from reused materials.</p><p class="note">Prototype: orders are saved in this browser only. No real payments, delivery or notifications.</p><div class="bar"><input type="search" data-m="1" placeholder="Search products" value="${esc(MS.q)}" aria-label="Search products"><select data-ms="1" style="width:auto"><option value="">Sort by price</option><option value="lo" ${MS.s==='lo'?'selected':''}>Low to high</option><option value="hi" ${MS.s==='hi'?'selected':''}>High to low</option></select><a class="btn" href="#seller">Sell your product</a></div><div class="bar" style="margin-top:-8px">${['All',...MC].map(c=>`<button class="chip ${MS.c===c?'on':''}" data-a="mcat" data-c="${c}">${c}</button>`).join('')}</div><div class="grid" id="mg">${mgrid()}</div></section>`;
+pages.seller=()=>{const my=mkt.filter(p=>p.mine),inc=ord.filter(o=>o.mine);return `<section class="sec"><h1>Sell &amp; seller dashboard</h1><p class="ok">Prototype: listings and orders are saved only in this browser. No real payments or delivery.</p><h2>List a product</h2><form id="sf2" novalidate>${F('Product name','<input name="t" maxlength="60">','t')}${F('Seller name','<input name="sl" maxlength="40">','sl')}${F('Category','<select name="c"><option value="">Choose a category</option>'+MC.map(c=>`<option>${c}</option>`).join('')+'</select>','c')}${F('Description','<textarea name="s" rows="3"></textarea>','s')}${F('Materials used (comma separated)','<input name="m">','m')}${F('Price (₹)','<input name="pr" type="number" min="1" max="100000">','pr')}${F('Available quantity','<input name="q" type="number" min="1" max="999">','q')}${F('Photos (1 to 4)','<input type="file" name="ph" accept="image/*" multiple>','ph')}<div><button class="btn" type="submit">Publish listing</button></div></form>
+<h2 style="margin-top:40px">My listings (${my.length})</h2>${my.length?my.map(p=>`<div class="act"><span>${esc(p.t)} · ₹${p.pr} · ${p.q} left</span><span class="row"><button class="ib" data-a="medit" data-id="${p.id}">Edit</button><button class="ib" data-a="mdel" data-id="${p.id}">Remove</button></span></div>`).join(''):'<p class="note">No listings yet.</p>'}
+<h2 style="margin-top:40px">Incoming orders (${inc.length})</h2>${inc.length?inc.map(o=>`<div class="act"><span>${o.id}: ${o.q} × ${esc(o.t)} (₹${o.tot}) for ${esc(o.n)}, ${esc(o.ci)}</span><select data-os="${o.id}" style="width:auto">${['Pending','Confirmed','Shipped','Delivered'].map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p class="note">Orders for your listings will appear here.</p>'}
+<h2 style="margin-top:40px">My purchases (${ord.length})</h2>${ord.length?ord.map(o=>`<div class="act"><span>${o.id}: ${o.q} × ${esc(o.t)} = ₹${o.tot}</span><b>${o.st}</b></div>`).join(''):'<p class="note">No purchases yet.</p>'}</section>`};
+/* event wiring for the new features */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+if(a==='xf'){FS.e.x=FS.e.x===b.dataset.x?'':b.dataset.x;render()}
+else if(a==='bopen'){cur=id;dlg.innerHTML=bdetail(baAll().find(x=>x.id===id));dlg.showModal()}
+else if(a==='mview'){cur=null;dlg.innerHTML=mdetail(mkt.find(x=>x.id===id));if(!dlg.open)dlg.showModal()}
+else if(a==='buy')dlg.innerHTML=bform(mkt.find(x=>x.id===id));
+else if(a==='mcat'){MS.c=b.dataset.c;render()}
+else if(a==='lb'){LB=b.dataset.v;render()}
+else if(a==='scan'){const n=$('#sn').value.trim().toLowerCase(),er=$('#se');if(!$('#sf').files[0])return er.textContent='Upload a photo first.';if(n.length<2)return er.textContent='Confirm or type what the object is.';er.textContent='';const l=suggest(n);$('#sr').innerHTML=l.length?`<p class="note" style="grid-column:1/-1">Object-based suggestions for “${esc(n)}” (not AI image recognition).</p>`+l.map(scard).join(''):'<p class="empty">No ideas found for that name yet. Try one of the suggested objects from the list.</p>'}
+else if(a==='rate'){(cm[id]=cm[id]||{c:[],me:0}).me=+b.dataset.v;ls.set('sc_cm',cm);toast('Thanks for rating');render()}
+else if(a==='cmt'){const s=b.closest('.soc'),n=s.querySelector('.cn').value.trim(),t=s.querySelector('.ct').value.trim();if(n.length<2||t.length<3)return s.querySelector('.cerr').textContent='Add your name and a comment of at least 3 characters.';(cm[id]=cm[id]||{c:[],me:0}).c.push({n,t});ls.set('sc_cm',cm);ls.set('sc_me',n);toast('Comment posted');render()}
+else if(a==='share'){const p=find(id),u=location.href;try{navigator.share?navigator.share({title:p.t,url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast('Copy the page address to share'))}catch(x){toast('Copy the page address to share')}}
+else if(a==='medit'){const p=mkt.find(x=>x.id===id),pr=+prompt('New price (₹)',p.pr),q=+prompt('Available quantity',p.q);if(Number.isInteger(pr)&&pr>0&&Number.isInteger(q)&&q>=0){p.pr=pr;p.q=q;ls.set('sc_mk',mkt);toast('Listing updated');render()}else toast('Enter whole numbers only')}
+else if(a==='mdel'&&confirm('Remove this listing?')){mkt=mkt.filter(x=>x.id!==id);ls.set('sc_mk',mkt);render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.m){MS.q=t.value;$('#mg').innerHTML=mgrid()}if(t.name==='q'&&t.form&&t.form.id==='of'){const p=mkt.find(x=>x.id===t.form.dataset.id);$('#tot').textContent=p.pr*(+t.value||0)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.ms!=null){MS.s=t.value;$('#mg').innerHTML=mgrid()}if(t.dataset.os){const o=ord.find(x=>x.id===t.dataset.os);o.st=t.value;ls.set('sc_ord',ord);toast('Order status: '+o.st)}});
+document.addEventListener('submit',async e=>{const f=e.target,v=n=>f.elements[n]&&f.elements[n].value.trim();
+if(f.id==='baf'){e.preventDefault();const pb=f.elements.pb.files[0],pa=f.elements.pa.files[0];
+if(!V(f,[['t',v('t').length>=3,'Add a title.'],['au',v('au').length>=2,'Enter your name.'],['c',v('c')!=='','Choose a category.'],['s',v('s').length>=15,'Describe it in at least 15 characters.'],['m',v('m').length>=3,'List the materials.'],['pb',!!pb,'Add the before photo.'],['pa',!!pa,'Add the after photo.'],['t',!baAll().some(x=>x.t.toLowerCase()===v('t').toLowerCase()),'A transformation with this title already exists.']]))return;
+try{const p={id:'ba'+Date.now(),t:v('t'),au:v('au'),c:CATS[+v('c')],s:v('s'),m:v('m').split(/[,\n]+/).map(x=>x.trim()).filter(Boolean),bi:await shrink(pb),ai:await shrink(pa),lk:0};baU.unshift(p);if(!ls.set('sc_ba',baU)){baU.shift();return V(f,[['pa',0,'Storage is full. Use smaller photos.']])}award('ba:'+p.id,15,'Before & after: '+p.t);render(1)}catch(x){V(f,[['pa',0,'A photo could not be read. Use JPG or PNG.']])}}
+else if(f.id==='sf2'){e.preventDefault();const fl=[...f.elements.ph.files],pr=+v('pr'),q=+v('q');
+if(!V(f,[['t',v('t').length>=3,'Enter a product name.'],['sl',v('sl').length>=2,'Enter your name.'],['c',v('c')!=='','Choose a category.'],['s',v('s').length>=15,'Describe the product (15+ characters).'],['m',v('m').length>=3,'List the materials used.'],['pr',Number.isInteger(pr)&&pr>=1,'Enter a price in whole rupees.'],['q',Number.isInteger(q)&&q>=1,'Enter the quantity.'],['ph',fl.length>=1&&fl.length<=4,'Add 1 to 4 photos.']]))return;
+try{const p={id:'mu'+Date.now(),t:v('t'),c:v('c'),s:v('s'),m:v('m').split(',').map(x=>x.trim()).filter(Boolean),pr,q,sl:v('sl'),e:'🎁',ph:await Promise.all(fl.map(shrink)),mine:1};mkt.unshift(p);if(!ls.set('sc_mk',mkt)){mkt.shift();return V(f,[['ph',0,'Storage is full. Use fewer or smaller photos.']])}toast('Listing published');render(1)}catch(x){V(f,[['ph',0,'A photo could not be read. Use JPG or PNG.']])}}
+else if(f.id==='of'){e.preventDefault();const p=mkt.find(x=>x.id===f.dataset.id),q=+v('q');
+if(!V(f,[['n',v('n').length>=2,'Enter the buyer name.'],['ad',v('ad').length>=8,'Enter a full delivery address.'],['ci',v('ci').length>=2,'Enter the city.'],['pn',/^\d{6}$/.test(v('pn')),'PIN code must be 6 digits.'],['ph',/^\d{10}$/.test(v('ph')),'Contact number must be 10 digits.'],['q',Number.isInteger(q)&&q>=1&&q<=p.q,'Quantity must be between 1 and '+p.q+'.']]))return;
+const o={id:'SC-'+Date.now().toString(36).toUpperCase(),pid:p.id,t:p.t,q,tot:p.pr*q,n:v('n'),ci:v('ci'),st:'Pending',at:Date.now(),mine:!!p.mine};p.q-=q;ord.unshift(o);
+if(!ls.set('sc_ord',ord)||!ls.set('sc_mk',mkt)){p.q+=q;ord.shift();return V(f,[['q',0,'Could not save the order (storage full).']])}
+dlg.innerHTML=`<div class="dd"><h2>🎉 Order placed (demo)</h2><p>Order ID: <b>${o.id}</b></p><p>${q} × ${esc(p.t)} = <b>₹${o.tot}</b></p><p>Status: <b>Pending</b></p><p class="note">Prototype: no real payment, delivery or notification.</p><a class="btn" href="#seller" data-a="close">View my orders</a></div>`;render()}});
+
+/* ===== Community ideas, moderation, visual tutorials ===== */
+let ideas=ls.get('sc_ideas',[]),rep=ls.get('sc_rep',[]),mod=ls.get('sc_mod',0),TUT=ls.get('sc_tut','p1');
+const approved=()=>ideas.filter(i=>i.status==='approved'),saveI=()=>cloud?true:ls.set('sc_ideas',ideas);
+const TOOLS=['Scissors, marker, sandpaper','Scissors, ruler, pencil','Needle, scissors, measuring tape','Gloves, brush, soft cloth','Hand saw, sandpaper, hammer','Gloves, screwdriver, small brush','Scissors, brush, damp cloth'];
+[...P,...C].forEach(p=>{p.tl=p.tl||TOOLS[CATS.indexOf(p.c)].split(', ')});
+FS.l={q:'',c:'All',s:'new'};
+const SORTS={new:(a,b)=>b.at-a.at,top:(a,b)=>avg(b)-avg(a),cost:(a,b)=>a.bd-b.bd,time:(a,b)=>mins(a.tm)-mins(b.tm)};
+const LIST=k=>{const l=filt(k==='e'?[...P,...approved()]:k==='b'?baAll():k==='l'?approved():gal(),FS[k]);if(k==='l')l.sort(SORTS[FS.l.s]);return l};
+const ICONS=[[/clean|wash|rinse|soak|scrub/i,'🧼'],[/cut|trim|scissor|knife|saw/i,'✂️'],[/paint|colour|decorat/i,'🎨'],[/glue|stick|attach/i,'🧴'],[/stitch|sew|thread|needle/i,'🧵'],[/sand|smooth/i,'🧽'],[/fill|soil|plant|seed|sow/i,'🌱'],[/hang|rope|string|wire/i,'🪢'],[/measure|mark|level/i,'📏'],[/dry|cure|seal|varnish|coat/i,'☀️'],[/punch|poke|hole|nail|screw|drill/i,'🔨'],[/roll|fold|braid|weave|wrap|arrange|stack/i,'🧩'],[/pour|water|melt/i,'💧'],[/choose|check|collect|gather/i,'🔍']];
+const ICON=x=>(ICONS.find(([r])=>r.test(x))||[0,'🛠️'])[1];
+const TIPS=[[/cut|knife|saw|scissors/i,'Cut slowly and keep your hands behind the blade. Ask an adult for sharp tools.'],[/paint|coat|varnish|seal/i,'Use thin coats and let each one dry before the next.'],[/glue|clamp/i,'Press the pieces together for 30 seconds so the glue holds.'],[/sew|stitch|needle/i,'Use small, even stitches and keep needles away from young children.'],[/sand/i,'Sand along the grain and wear a dust mask.'],[/water|soil|plant/i,'Make sure the container can drain so roots do not rot.']];
+const TIP=x=>(TIPS.find(([r])=>r.test(x))||[0,''])[1];
+const ttl=x=>{const w=x.replace(/\.+$/,'').split(' ').slice(0,5);while(w.length>2&&/^(the|a|an|in|and|of|to|with|on|into|it|them|at|for|then)$/i.test(w[w.length-1]))w.pop();return w.join(' ')};
+const steps=p=>p.stp||p.st.map(x=>({t:ttl(x),x,tip:TIP(x)}));
+function stepArt(p,i,S){const n=S.length,t=S[i].t,b=p.b||'📦',a=p.a||EM[CATS.indexOf(p.c)]||'✅',ic=ICON(S[i].x+' '+t),big=i===n-1?a:i===0?b:ic,sm=i===0?ic:i===n-1?'':b;
+return `<svg viewBox="0 0 320 240" role="img" aria-label="Illustration for step ${i+1}: ${esc(t)}"><rect width="320" height="240" style="fill:var(--s2)"/><text x="12" y="20" font-size="11" style="fill:var(--mut)">ILLUSTRATION · STEP ${i+1} OF ${n}${i===n-1?' · FINAL RESULT':''}</text><text x="160" y="125" font-size="90" text-anchor="middle">${big}</text><text x="44" y="68" font-size="38" text-anchor="middle">${sm}</text><text x="160" y="185" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--ink)">${esc(t.slice(0,34))}</text>${Array.from({length:n},(_,j)=>`<circle cx="${160-(n-1)*9+j*18}" cy="214" r="5" style="fill:${j<=i?'var(--g)':'var(--ln)'}"/>`).join('')}</svg>`}
+function stepsOld(){}
+function stepsH(p){const d=eco.prog[p.id]||[],S=steps(p),n=S.length,c=S.filter((_,i)=>d[i]).length,pc=Math.round(c/n*100);
+return `<h3 style="margin-top:20px">Step-by-step tutorial</h3><div class="pbar"><i style="width:${pc}%"></i></div><p class="note">${c} of ${n} steps done (${pc}%)${c?` · <button class="ib" data-a="reset" data-id="${p.id}">Reset progress</button>`:''}</p>${S.map((s,i)=>`<div class="stp ${d[i]?'dn':''}"><h3>Step ${i+1}: ${esc(s.t)}</h3><button class="zoom" data-a="zoom" data-id="${p.id}" data-i="${i}" aria-label="Enlarge image for step ${i+1}">${s.img?`<img src="${s.img}" alt="Step ${i+1} photo">`:stepArt(p,i,S)}</button><p class="note">${s.img?'Photo uploaded by the creator. Tap to enlarge.':'Labelled illustration, not a photograph. Tap to enlarge.'}</p><p>${esc(s.x)}</p>${s.tip?`<p class="tip">💡 ${esc(s.tip)}</p>`:''}<label class="chkl"><input type="checkbox" data-step="${i}" data-id="${p.id}" ${d[i]?'checked':''}> Mark this step as completed</label></div>`).join('')}${eco.done['done:'+p.id]?'<p class="ok">🎉 Project completed! You earned 20 Eco Points.</p>':''}`}
+pages.tutorial=()=>{const p=find(TUT)||P[0];return `<section class="sec"><p><a href="#explore">← Back to Explore DIY Ideas</a></p>${p.status==='pending'?'<p class="ok">Pending review: only you and moderators can see this tutorial.</p>':''}<div style="background:var(--card);border-radius:20px;box-shadow:0 6px 24px rgba(31,45,36,.08)">${detail(p)}</div></section>`};
+pages.lib=()=>`<section class="sec"><h1>Community DIY library</h1><p>Approved ideas from our members, each with the creator’s own step photos.</p><div class="bar"><select data-ls="1" style="width:auto" aria-label="Sort"><option value="new">Newest</option><option value="top">Top rated</option><option value="cost">Lowest budget</option><option value="time">Shortest time</option></select></div>${bar('l')}<p class="note">No ideas yet? <a href="#idea">Be the first to share one.</a></p></section>`;
+/* share-your-idea form */
+const sid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),newStep=()=>({id:sid(),t:'',x:'',tip:'',img:''});
+let DR={steps:[newStep(),newStep(),newStep()],cover:''};
+function sync(){document.querySelectorAll('.sf').forEach((el,i)=>{const s=DR.steps[i];if(s){s.t=el.querySelector('.st-t').value;s.x=el.querySelector('.st-x').value;s.tip=el.querySelector('.st-tip').value}})}
+const stpsH=()=>DR.steps.map((s,i)=>`<fieldset class="sf"><legend>Step ${i+1}</legend><input class="st-t" placeholder="Step title, e.g. Clean the bottle" maxlength="60" value="${esc(s.t)}" aria-label="Step ${i+1} title"><textarea class="st-x" rows="3" placeholder="Detailed instruction" style="margin-top:8px" aria-label="Step ${i+1} instruction">${esc(s.x)}</textarea><input class="st-tip" placeholder="Optional tip or warning" maxlength="150" value="${esc(s.tip)}" style="margin-top:8px"><div class="row" style="margin-top:8px">${s.img?`<img class="thm" src="${s.img}" alt="Step ${i+1} photo">`:'<span class="note">No photo yet (a labelled illustration will show instead)</span>'}<label class="ib" style="cursor:pointer">${s.img?'Replace photo':'Add photo'}<input type="file" class="st-f" data-si="${i}" accept="image/*" hidden></label>${s.img?`<button type="button" class="ib" data-a="sclr" data-i="${i}">Remove photo</button>`:''}<button type="button" class="ib" data-a="sup" data-i="${i}" ${i?'':'disabled'}>↑ Up</button><button type="button" class="ib" data-a="sdn" data-i="${i}" ${i<DR.steps.length-1?'':'disabled'}>↓ Down</button><button type="button" class="ib" data-a="srm" data-i="${i}" ${DR.steps.length>1?'':'disabled'}>Remove step</button></div><span class="err" id="e-s${i}"></span></fieldset>`).join('');
+const stpsR=()=>{$('#stps').innerHTML=stpsH()};
+const ST={pending:'Pending review',approved:'Approved',rejected:'Rejected'};
+pages.idea=()=>`<section class="sec"><div class="band" style="margin:0 -20px 24px;padding:32px 20px"><h1>Share Your Creativity</h1><p><b>Every Idea Deserves a Second Chance.</b> Don’t just follow ideas. Create them, share them and inspire others.</p><p class="note">New ideas are reviewed by a moderator before they appear publicly. Everything is saved in this browser only (prototype, no server).</p></div><form id="idf" novalidate>${F('DIY project title','<input name="t" maxlength="70">','t')}${F('Creator’s name','<input name="au" maxlength="40">','au')}${F('Category','<select name="c"><option value="">Choose a category</option>'+CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join('')+'</select>','c')}${F('Original object or waste material used','<input name="orig" maxlength="60">','orig')}${F('Short project description','<textarea name="s" rows="3"></textarea>','s')}${F('What can it be transformed into?','<input name="becomes" maxlength="60">','becomes')}${F('Materials required (comma separated)','<input name="m">','m')}${F('Tools required (comma separated)','<input name="tl">','tl')}${F('Difficulty','<select name="d"><option value="">Choose a level</option><option>Easy</option><option>Medium</option><option>Hard</option></select>','d')}${F('Estimated completion time','<input name="tm" placeholder="e.g. 45 min or 2 hrs" maxlength="20">','tm')}${F('Estimated budget (₹)','<input name="bd" type="number" min="0" max="100000">','bd')}${F('Safety precautions','<textarea name="sf" rows="2"></textarea>','sf')}${F('Project cover photograph','<input type="file" name="cv" accept="image/*">','cv')}<div id="cvp"></div><h2>Tutorial steps</h2><p class="note">Give each step a title, clear instructions and ideally its own photo. Use the arrows to reorder.</p><div id="stps">${stpsH()}</div><span class="err" id="e-steps"></span><div class="row"><button type="button" class="btn o" data-a="sadd">Add Another Step +</button></div><div class="row" style="margin-top:16px"><button type="button" class="btn o" data-a="prev">Preview tutorial</button><button class="btn" type="submit">Submit for review</button></div></form><h2 style="margin-top:40px">My submissions</h2>${ideas.filter(i=>i.mine).map(i=>`<div class="act"><span><b>${esc(i.t)}</b> <span class="badge">${ST[i.status]}</span>${i.status==='rejected'?` Reason: ${esc(i.why||'')}`:''}</span>${i.status!=='rejected'?`<button class="ib" data-a="open" data-id="${i.id}">${i.status==='approved'?'View':'Preview'}</button>`:''}</div>`).join('')||'<p class="note">You haven’t submitted any ideas yet.</p>'}</section>`;
+function readIdea(f){const v=n=>f.elements[n].value.trim(),L=n=>v(n).split(/[,\n]+/).map(x=>x.trim()).filter(Boolean),S=DR.steps.map(s=>({id:s.id,t:s.t.trim(),x:s.x.trim(),tip:s.tip.trim(),img:s.img}));
+return{t:v('t'),au:v('au'),c:CATS[+v('c')]||CATS[0],orig:v('orig'),s:v('s'),becomes:v('becomes'),m:L('m'),tl:L('tl'),d:v('d')||'Easy',tm:v('tm')||'—',bd:+v('bd')||0,sf:v('sf'),img:DR.cover,stp:S,st:S.map(s=>s.x),lk:0,ra:0,rn:0,idea:1}}
+/* moderation */
+const repH=()=>rep.length?rep.map((r,i)=>`<div class="act"><span><b>${esc(r.t)}</b>: ${esc(r.why)}</span><span class="row"><button class="ib" data-a="rpd" data-i="${i}">Dismiss</button>${ideas.some(x=>x.id===r.pid)?`<button class="ib" data-a="rpu" data-i="${i}">Unpublish</button>`:''}</span></div>`).join(''):'<p class="note">No reports.</p>';
+pages.admin=()=>{const pe=ideas.filter(i=>i.status==='pending');return `<section class="sec"><h1>Moderator dashboard (demo)</h1>${cloud?'<p class="ok"><b>Admin area.</b> Only accounts marked as admin in the database can review. Permissions are enforced by Supabase row-level security.</p>':'<p class="ok"><b>Demo moderation only.</b> Set up Supabase to enable real admin accounts.</p>'}${mod?`${cloud?'':'<div class="row"><button class="ib" data-a="modoff">Leave moderator mode</button></div>'}<h2>Pending review (${pe.length})</h2>${pe.map(i=>`<div class="act"><span><b>${esc(i.t)}</b> by ${esc(i.au)} · ${esc(i.c)} · ${i.stp.length} steps</span><span class="row"><button class="ib" data-a="ipv" data-id="${i.id}">Preview</button><button class="btn" data-a="iap" data-id="${i.id}">Approve</button><button class="ib" data-a="irj" data-id="${i.id}">Reject</button></span></div>`).join('')||'<p class="note">Nothing waiting for review.</p>'}<h2 style="margin-top:32px">Reported content (${rep.length})</h2>${repH()}`:(cloud?'<p>Admins only. <a href="#login">Log in</a> with an admin account.</p>':'<button class="btn" data-a="modon">Enter moderator mode (demo)</button>')}</section>`};
+/* wiring */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,i=+b.dataset.i,I=()=>ideas.find(x=>x.id===id);
+if(a==='zoom'){const p=find(id),S=steps(p),s=S[i];cur=null;dlg.innerHTML=`<div class="dd"><div class="row" style="justify-content:space-between"><b>Step ${i+1}: ${esc(s.t)}</b><button class="ib" data-a="close">Close</button></div><div class="zm">${s.img?`<img src="${s.img}" alt="Step ${i+1}">`:stepArt(p,i,S)}</div><p>${esc(s.x)}</p></div>`;dlg.showModal()}
+else if(a==='reset'){delete eco.prog[id];saveEco();toast('Progress reset');render()}
+else if(a==='sadd'){sync();DR.steps.push(newStep());stpsR();const t=document.querySelectorAll('.st-t');t[t.length-1].focus()}
+else if(a==='sup'||a==='sdn'){sync();const j=a==='sup'?i-1:i+1;[DR.steps[i],DR.steps[j]]=[DR.steps[j],DR.steps[i]];stpsR()}
+else if(a==='srm'){sync();DR.steps.splice(i,1);stpsR()}
+else if(a==='sclr'){sync();DR.steps[i].img='';stpsR()}
+else if(a==='prev'){sync();const t=readIdea(b.closest('form'));if(t.t.length<3||!t.stp.some(s=>s.t||s.x))return toast('Add a title and at least one step to preview');t.id='preview';t.au='';cur=null;dlg.innerHTML=detail(t);dlg.showModal()}
+else if(a==='modon'||a==='modoff'){mod=a==='modon'?1:0;ls.set('sc_mod',mod);render()}
+else if(a==='ipv'){cur=id;dlg.innerHTML=detail(I());dlg.showModal()}
+else if(a==='iap'){const x=I();x.status='approved';x.at=Date.now();saveI();cloudStatus(x);if(x.mine&&!cloud)award('idea:'+x.id,10,'Idea approved: '+x.t);toast('Approved and published');render()}
+else if(a==='irj'){const x=I(),w=prompt('Reason for rejection (shown to the creator)');if(w===null)return;x.status='rejected';x.why=w.trim()||'Not suitable for the library';saveI();cloudStatus(x);toast('Rejected');render()}
+else if(a==='rpd'){repDel(rep[i]);rep.splice(i,1);ls.set('sc_rep',rep);render()}
+else if(a==='rpu'){const x=ideas.find(y=>y.id===rep[i].pid);x.status='rejected';x.why='Removed after a report';saveI();cloudStatus(x);repDel(rep[i]);rep.splice(i,1);ls.set('sc_rep',rep);toast('Unpublished');render()}
+else if(a==='report'){if(rep.some(r=>r.pid===id))return toast('This project was already reported');const w=prompt('What is wrong with this project? (unsafe, inappropriate, spam...)');if(w&&w.trim().length>=3){const r={pid:id,t:find(id).t,why:w.trim(),at:Date.now()};rep.push(r);ls.set('sc_rep',rep);if(cloud)sb.from('reports').insert({pid:id,t:r.t,why:r.why}).then(()=>{});toast('Report sent to moderators')}}
+else if(a==='prof'){const n=b.dataset.n,l=all().filter(p=>p.au===n),r=l.map(avg).filter(Boolean);cur=null;dlg.innerHTML=`<div class="dd"><div class="row" style="justify-content:space-between"><h2>${esc(n)}</h2><button class="ib" data-a="close">Close</button></div><p class="note">${l.length} project${l.length==1?'':'s'}${r.length?' · average rating '+(r.reduce((s,x)=>s+x,0)/r.length).toFixed(1)+' ★':''}</p>${l.map(p=>`<div class="act"><span>${esc(p.t)}</span><button class="ib" data-a="open" data-id="${p.id}">Open</button></div>`).join('')}</div>`;if(!dlg.open)dlg.showModal()}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.ls!=null){FS.l.s=t.value;$('#g-l').innerHTML=gridH('l')}
+if(t.classList&&t.classList.contains('st-f')&&t.files[0]){sync();try{DR.steps[+t.dataset.si].img=await shrink(t.files[0]);stpsR()}catch(x){const el=$('#e-s'+t.dataset.si);if(el)el.textContent='That photo could not be read. Use JPG or PNG.'}}
+if(t.name==='cv'&&t.form&&t.form.id==='idf'&&t.files[0]){try{DR.cover=await shrink(t.files[0]);$('#cvp').innerHTML=`<img class="thm" style="width:120px;height:90px" src="${DR.cover}" alt="Cover preview">`;$('#e-cv').textContent=''}catch(x){DR.cover='';$('#e-cv').textContent='That photo could not be read. Use JPG or PNG.'}}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='idf')return;e.preventDefault();sync();const o=readIdea(f),v=n=>f.elements[n].value.trim(),bd=v('bd');
+const rs=[['t',o.t.length>=3,'Add a project title (3+ characters).'],['au',o.au.length>=2,'Enter your name.'],['c',v('c')!=='','Choose a category.'],['orig',o.orig.length>=2,'Name the original object or material.'],['s',o.s.length>=20,'Describe the project (20+ characters).'],['becomes',o.becomes.length>=3,'Say what it becomes.'],['m',o.m.length>=1,'List the materials.'],['tl',o.tl.length>=1,'List the tools.'],['d',v('d')!=='','Choose a difficulty.'],['tm',v('tm').length>=1,'Enter the time needed.'],['bd',bd!==''&&Number.isInteger(+bd)&&+bd>=0,'Enter the budget in whole rupees.'],['sf',o.sf.length>=5,'Add safety precautions (or write “None needed”).'],['cv',!!DR.cover,'Add a cover photograph.'],['t',!all().concat(ideas).some(x=>x.t.toLowerCase()===o.t.toLowerCase()),'A project with this title already exists.'],['steps',DR.steps.length>=2,'Add at least 2 steps.']];
+DR.steps.forEach((s,i)=>rs.push(['s'+i,s.t.trim().length>=2&&s.x.trim().length>=10,'Step '+(i+1)+' needs a title and instructions (10+ characters).']));
+if(!V(f,rs))return;if(cloud)return cloudSubmit(f,o);o.id='i'+Date.now();o.status='pending';o.at=Date.now();o.mine=1;ideas.unshift(o);
+if(!saveI()){ideas.shift();return V(f,[['steps',0,'Storage is full. Use fewer or smaller photos. LocalStorage holds about 5 MB; a real site would store images on a server.']])}
+DR={steps:[newStep(),newStep(),newStep()],cover:''};toast('Submitted for review');render(1)});
+
+/* ===== Supabase: accounts, cloud sync, real admin ===== */
+const cloud=SB_URL.startsWith('https://')&&SB_KEY.length>20&&!!window.supabase,sb=cloud?window.supabase.createClient(SB_URL,SB_KEY):null;
+let ME=null,PROF=null,AM='in',syncT=null;const SYNC=['sc_eco','sc_fav','sc_lk','sc_cm'],_set=ls.set;
+ls.set=(k,v)=>{const ok=_set(k,v);if(cloud&&ME&&SYNC.includes(k)){clearTimeout(syncT);syncT=setTimeout(push,800)}return ok};
+const persist=()=>{_set('sc_eco',eco);_set('sc_fav',fav);_set('sc_lk',lk);_set('sc_cm',cm)};
+async function push(){if(!ME)return;const r=await sb.from('user_state').upsert({user_id:ME.id,data:{sc_eco:eco,sc_fav:fav,sc_lk:lk,sc_cm:cm},updated_at:new Date().toISOString()});if(r&&r.error)toast('Sync failed: '+r.error.message)}
+async function pull(){const r=await sb.from('user_state').select('data').eq('user_id',ME.id).maybeSingle(),d=r.data&&r.data.data;if(d){eco=d.sc_eco||{done:{},prog:{},log:[]};fav=d.sc_fav||[];lk=d.sc_lk||[];cm=d.sc_cm||{};persist()}else push()}
+async function loadIdeas(){if(!cloud)return;const r=await sb.from('ideas').select('*').order('created_at',{ascending:false});if(r.error){toast('Could not load ideas: '+r.error.message);return}
+ideas=r.data.map(x=>({...x.data,id:x.id,status:x.status,why:x.why,at:new Date(x.created_at).getTime(),owner:x.owner,mine:!!ME&&x.owner===ME.id}));
+ideas.filter(i=>i.mine&&i.status==='approved').forEach(i=>award('idea:'+i.id,10,'Idea approved: '+i.t));
+if(mod){const q=await sb.from('reports').select('*').order('created_at',{ascending:false});if(q.data)rep=q.data.map(x=>({id:x.id,pid:x.pid,t:x.t,why:x.why}))}}
+async function authChange(ev,s){if(ev==='PASSWORD_RECOVERY')AM='newpw';const u=s&&s.user;
+if(u&&(!ME||ME.id!==u.id)){const p=(await sb.from('profiles').select('*').eq('id',u.id).maybeSingle()).data;PROF=p;ME={id:u.id,email:u.email,name:(p&&p.name)||u.email.split('@')[0]};mod=p&&p.is_admin?1:0;await pull()}
+else if(!u&&ME){ME=null;PROF=null;mod=0;eco={done:{},prog:{},log:[]};fav=[];lk=[];cm={};persist()}
+await loadIdeas();if(ev==='PASSWORD_RECOVERY')location.hash='#login';render()}
+const cloudStatus=x=>{if(cloud)sb.from('ideas').update({status:x.status,why:x.why||null}).eq('id',x.id).then(r=>{if(r&&r.error){toast('Could not save: '+r.error.message);loadIdeas().then(()=>render())}})};
+const repDel=r=>{if(cloud&&r&&r.id)sb.from('reports').delete().eq('id',r.id).then(()=>{})};
+async function cloudSubmit(f,o){if(!ME){toast('Please log in to share your idea');location.hash='#login';return}
+const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Uploading…';
+try{const up=async d=>{if(!d)return '';const bl=await (await fetch(d)).blob(),path=ME.id+'/'+crypto.randomUUID()+'.jpg',r=await sb.storage.from('idea-images').upload(path,bl,{contentType:'image/jpeg'});if(r.error)throw r.error;return sb.storage.from('idea-images').getPublicUrl(path).data.publicUrl};
+o.img=await up(o.img);for(const s of o.stp)s.img=await up(s.img);
+const{id,status,at,mine,...data}=o,r=await sb.from('ideas').insert({owner:ME.id,data}).select().single();if(r.error)throw r.error;
+DR={steps:[newStep(),newStep(),newStep()],cover:''};await loadIdeas();toast('Submitted for review');render(1)}catch(x){btn.disabled=false;btn.textContent='Submit for review';V(f,[['steps',0,'Upload failed: '+(x.message||x)]])}}
+const _idea=pages.idea;pages.idea=()=>cloud&&!ME?'<section class="sec"><p class="ok">Please <a href="#login">log in or create an account</a> to share your ideas. Your submissions are saved to your account.</p></section>':_idea();
+const _rd=render;render=function(t){_rd(t);const a=$('#acct');if(a)a.textContent=ME?'Account ('+ME.name.split(' ')[0]+')':'Log in';if(ME)document.querySelectorAll('input[name=au]').forEach(i=>{if(!i.value)i.value=ME.name})};
+pages.login=()=>{if(!cloud)return '<section class="sec"><h1>Accounts</h1><p class="ok">Accounts are currently unavailable. Please try again later.</p></section>';
+if(ME&&AM!=='newpw')return `<section class="sec"><h1>My account</h1><p><b>${esc(ME.name)}</b><br>${esc(ME.email)} ${PROF&&PROF.is_admin?'<span class="badge">Admin</span>':''}</p><p class="note">Your Eco Points, saved projects, likes and progress sync to this account, so you can log in from any device.</p><div class="row"><a class="btn" href="#dashboard">My dashboard</a>${mod?'<a class="btn o" href="#admin">Admin area</a>':''}<button class="ib" data-a="logout">Log out</button></div></section>`;
+const t=AM;return `<section class="sec" style="max-width:460px;margin:0 auto"><h1>${{in:'Log in',up:'Create account',fp:'Reset password',newpw:'Choose a new password'}[t]}</h1>${t==='newpw'?'':`<div class="row" style="margin-bottom:16px"><button class="chip ${t==='in'?'on':''}" data-a="am" data-v="in">Log in</button><button class="chip ${t==='up'?'on':''}" data-a="am" data-v="up">Sign up</button><button class="chip ${t==='fp'?'on':''}" data-a="am" data-v="fp">Forgot password</button></div>`}<form id="af" data-mode="${t}" novalidate style="display:grid;gap:14px">${t==='up'?F('Your name','<input name="nm" autocomplete="name" maxlength="40">','nm'):''}${t==='newpw'?'':F('Email','<input name="em" type="email" autocomplete="email">','em')}${t==='fp'?'':F(t==='newpw'?'New password':'Password','<input name="pw" type="password" autocomplete="'+(t==='in'?'current-password':'new-password')+'">','pw')}<p id="amsg" class="note" role="status"></p><div><button class="btn" type="submit">${{in:'Log in',up:'Create account',fp:'Send reset link',newpw:'Save password'}[t]}</button></div></form></section>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='am'){AM=b.dataset.v;render()}
+else if(a==='logout'){
+  if(!sb)return;
+  sb.auth.signOut().then(({error})=>{
+    if(error){toast('Logout failed: '+error.message);return}
+    toast('Logged out');location.hash='#home';
+  }).catch(err=>toast('Logout failed: '+(err.message||err)))
+}});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='af')return;e.preventDefault();const v=n=>f.elements[n]?f.elements[n].value.trim():'',m=f.dataset.mode,ok=x=>{$('#amsg').textContent=x};
+if(!V(f,[['nm',m!=='up'||v('nm').length>=2,'Enter your name.'],['em',m==='newpw'||/^\S+@\S+\.\S+$/.test(v('em')),'Enter a valid email address.'],['pw',m==='fp'||v('pw').length>=8,'Use at least 8 characters.']]))return;
+ok('Please wait…');try{let r;
+if(m==='in'){r=await sb.auth.signInWithPassword({email:v('em'),password:v('pw')});if(r.error)throw r.error;location.hash='#dashboard'}
+else if(m==='up'){r=await sb.auth.signUp({email:v('em'),password:v('pw'),options:{data:{name:v('nm')}}});if(r.error)throw r.error;ok(r.data.session?'Account created.':'Account created. Check your email to confirm it, then log in.')}
+else if(m==='fp'){r=await sb.auth.resetPasswordForEmail(v('em'),{redirectTo:location.href.split('#')[0]});if(r.error)throw r.error;ok('If this email has an account, a reset link is on its way.')}
+else{r=await sb.auth.updateUser({password:v('pw')});if(r.error)throw r.error;AM='in';toast('Password updated');render(1)}}catch(x){ok(x.message||'Something went wrong')}});
+if(cloud){
+  sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>authChange(ev,s),0));
+  /* Restore an existing Supabase session before deciding whether a protected route is allowed. */
+  sb.auth.getSession().then(async ({data,error})=>{
+    if(error)throw error;
+    await authChange('INITIAL_SESSION',data&&data.session);
+  }).catch(err=>{
+    console.error('Session restore failed:',err);
+    toast('Could not restore your login session. Please log in again.');
+    render();
+  });
+}else{
+  render();
+}
+</script></body></html>
